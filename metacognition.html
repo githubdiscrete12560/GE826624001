@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI as a Tool for Thought · ชุดสไลด์ภาษาไทย</title>
+    <!-- MathJax for formulas -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b1420;
+            font-family: 'Segoe UI', 'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+
+        .deck {
+            max-width: 1200px;
+            width: 100%;
+            background: #f5f9fe;
+            border-radius: 2rem;
+            box-shadow: 0 30px 60px -20px rgba(0,0,0,0.7);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slides-container {
+            position: relative;
+            flex: 1;
+            padding: 2.5rem 2.5rem 1rem 2.5rem;
+            min-height: 600px;
+        }
+
+        .slide {
+            display: none;
+            animation: fade 0.25s ease;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0.4; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* header */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.8rem;
+            border-bottom: 2px solid #d9e6f2;
+            padding-bottom: 0.8rem;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .slide-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2a44;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .slide-title .tag {
+            background: #1e4f74;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .slide-source {
+            font-size: 0.75rem;
+            color: #6e8ca8;
+            font-weight: 500;
+            background: #e8f0f8;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            white-space: nowrap;
+        }
+
+        /* content layout */
+        .two-col {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .col {
+            flex: 1 1 280px;
+        }
+
+        .col-wide {
+            flex: 2 1 400px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.4rem;
+            padding: 1.4rem 1.6rem;
+            box-shadow: 0 6px 18px rgba(0, 20, 40, 0.04);
+            border: 1px solid #e2edf7;
+            margin-bottom: 1rem;
+            transition: all 0.15s;
+        }
+
+        .card-accent { border-left: 6px solid #1e4f74; }
+        .card-accent-warn { border-left: 6px solid #c0392b; }
+        .card-accent-green { border-left: 6px solid #1b7e5a; }
+        .card-accent-purple { border-left: 6px solid #7b4b8a; }
+
+        .card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0b2a44;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .card p {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: #1d3b52;
+            margin-bottom: 0.4rem;
+        }
+
+        .card ul {
+            padding-left: 1.3rem;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #1d3b52;
+            margin-top: 0.3rem;
+        }
+
+        .card li { margin-bottom: 0.4rem; }
+
+        .badge {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 0.7rem;
+            background: #1e4f74;
+            color: white;
+            padding: 0.15rem 0.8rem;
+            border-radius: 40px;
+            letter-spacing: 0.02em;
+            margin-right: 0.4rem;
+        }
+
+        .en-term {
+            font-weight: 400;
+            font-size: 0.85em;
+            color: #54738e;
+            font-style: italic;
+        }
+
+        .highlight {
+            background: #e2f0fc;
+            padding: 0.1rem 0.4rem;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #0b2a44;
+        }
+
+        .quote {
+            font-style: italic;
+            color: #2e5575;
+            border-left: 4px solid #b0c9dd;
+            padding-left: 1rem;
+            margin: 0.8rem 0;
+            font-size: 1.05rem;
+        }
+
+        .metric-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.6rem;
+        }
+
+        .metric-item {
+            background: #f0f6fd;
+            border-radius: 1rem;
+            padding: 0.7rem 1rem;
+            flex: 1 1 140px;
+            text-align: center;
+            border: 1px solid #d4e3f2;
+        }
+
+        .metric-item .metric-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #4e7292;
+            font-weight: 600;
+        }
+
+        .metric-item .metric-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0b2a44;
+            margin-top: 0.2rem;
+        }
+
+        /* formula blocks */
+        .formula-box {
+            background: #0b1e2f;
+            color: #e6f0fa;
+            border-radius: 1.2rem;
+            padding: 1.2rem 1.5rem;
+            margin: 1rem 0;
+            font-size: 1rem;
+            overflow-x: auto;
+            border: 1px solid #234a6b;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .formula-box .MathJax {
+            color: #f0f7ff !important;
+            font-size: 1.1rem !important;
+        }
+
+        /* table styles for sequential */
+        .state-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.8rem 0;
+            font-size: 0.9rem;
+        }
+
+        .state-table th, .state-table td {
+            border: 1px solid #d0dfeb;
+            padding: 0.4rem 0.6rem;
+            text-align: center;
+            font-family: 'Fira Code', 'Courier New', monospace;
+        }
+
+        .state-table th {
+            background: #e3eef9;
+            color: #0b2a44;
+            font-weight: 700;
+        }
+
+        .state-table td { background: white; }
+
+        /* New Concept Table Style */
+        .concept-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .concept-table th {
+            background: #1e4f74;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .concept-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2edf7;
+            background: white;
+            color: #1d3b52;
+            line-height: 1.5;
+        }
+
+        .concept-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .concept-table tr:hover td {
+            background: #f8fbfe;
+        }
+
+        .concept-table .concept-name {
+            font-weight: 700;
+            color: #0b2a44;
+            white-space: nowrap;
+        }
+
+        /* round diagram */
+        .round-diagram {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .round-col {
+            flex: 1 1 120px;
+            background: #f2f8ff;
+            border-radius: 1rem;
+            padding: 0.8rem 0.6rem;
+            border: 1px solid #c9ddec;
+            text-align: center;
+        }
+
+        .round-col .round-label {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #1e4f74;
+            margin-bottom: 0.5rem;
+        }
+
+        .round-col .round-values {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.3rem;
+        }
+
+        .round-col .round-values span {
+            background: white;
+            border-radius: 8px;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: monospace;
+            border: 1px solid #b8d0e2;
+            color: #0b2a44;
+        }
+
+        .highlight-green {
+            background: #1b7e5a !important;
+            color: white !important;
+            border-color: #1b7e5a !important;
+        }
+
+        /* navigation */
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2.5rem 1.8rem 2.5rem;
+            background: white;
+            border-top: 1px solid #d9e6f2;
+        }
+
+        .nav-dots {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #c2d6e6;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .dot.active {
+            background: #1e4f74;
+            transform: scale(1.3);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .btn {
+            background: white;
+            border: 1.5px solid #b8d0e2;
+            color: #1e4f74;
+            font-weight: 600;
+            padding: 0.55rem 1.3rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            background: #e2eef9;
+            border-color: #7fa3c2;
+        }
+
+        .btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: #1e4f74;
+            border-color: #1e4f74;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #123e5a;
+            border-color: #123e5a;
+        }
+
+        .footer-note {
+            font-size: 0.7rem;
+            color: #6e8ca8;
+            text-align: center;
+            padding: 0.2rem 1.5rem 0.8rem 1.5rem;
+            background: white;
+        }
+
+        .source-line {
+            font-size: 0.8rem;
+            color: #6e8ca8;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        @media (max-width: 850px) {
+            .slides-container { padding: 1.5rem; }
+            .slide-title { font-size: 1.3rem; }
+            .nav-bar { padding: 1rem 1.5rem 1.5rem; flex-wrap: wrap; gap: 0.8rem; }
+            .nav-dots { justify-content: center; }
+            .nav-buttons { width: 100%; justify-content: center; }
+            .concept-table { font-size: 0.85rem; }
+            .concept-table th, .concept-table td { padding: 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="deck">
+    <div class="slides-container">
+
+        <!-- ===== SLIDE 1 : TITLE ===== -->
+        <div class="slide active" id="slide1">
+            <div class="slide-header">
+                <div class="slide-title">AI ในฐานะเครื่องมือคิด <span class="tag">บทสรุป</span></div>
+                <div class="slide-source">TED · Advait Sarkar</div>
+            </div>
+            <div class="two-col" style="align-items:center; min-height:400px;">
+                <div class="col-wide">
+                    <div style="font-size:2.5rem; font-weight:800; color:#0b2a44; line-height:1.3; letter-spacing:-0.03em;">
+                        หยุดให้ AI<br>ฆ่าการคิดวิพากษ์ของคุณ
+                    </div>
+                    <div style="font-size:1.3rem; color:#2e5575; margin-top:1rem; font-weight:400;">
+                        AI เป็นเครื่องมือสำหรับความคิด <span class="en-term">(tool for thought)</span> ไม่ใช่ตัวแทนของมัน
+                    </div>
+                </div>
+                <div class="col" style="display:flex; justify-content:center;">
+                    <div style="background:linear-gradient(135deg,#1e4f74,#123e5a); border-radius:2rem; padding:2rem; color:white; text-align:center; max-width:300px;">
+                        <div style="font-size:3rem; margin-bottom:0.5rem;">🧠</div>
+                        <div style="font-size:1rem; opacity:0.9;">"AI ควรท้าทาย ไม่ใช่เชื่อฟัง"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 2 : THE PROBLEM ===== -->
+        <div class="slide" id="slide2">
+            <div class="slide-header">
+                <div class="slide-title">ปัญหา <span class="tag">ยุคแห่งการจ้างความคิด</span></div>
+                <div class="slide-source">TED · Advait Sarkar</div>
+            </div>
+            <div class="card card-accent-warn" style="margin-bottom:1.2rem;">
+                <h3>🚨 ยินดีต้อนรับสู่ยุคที่เราจ้างคนอื่นคิดแทน <span class="en-term">(outsourced reason)</span></h3>
+                <p style="font-size:1.1rem;">สรุปอีเมล <span class="en-term">(summarize the inbox)</span> ร่างคำตอบ <span class="en-term">(draft the reply)</span> สร้างรายงาน วิเคราะห์ ทำสไลด์ ทำต้นแบบ… แล้วก็อนุมัติทั้งหมด</p>
+                <p style="font-size:1.1rem; font-weight:600; color:#8b1a1a; margin-top:0.8rem;">ความสัมพันธ์ของเรากับงานถูกสื่อกลางด้วย AI ทั้งหมด <span class="en-term">(intermediated by AI)</span></p>
+            </div>
+            <div class="two-col">
+                <div class="col"><div class="card"><h3>📥 ข้อมูลเข้าของเรา</h3><p>อีเมล รายงาน เอกสาร</p></div></div>
+                <div class="col"><div class="card"><h3>🤖 AI กลางทาง</h3><p>สรุป ร่าง วิเคราะห์ สร้าง</p></div></div>
+                <div class="col"><div class="card"><h3>✅ เราแค่อนุมัติ</h3><p>ตรวจสอบและกดยอมรับ</p></div></div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 3 : NEW ROLES ===== -->
+        <div class="slide" id="slide3">
+            <div class="slide-header">
+                <div class="slide-title">บทบาทใหม่ของนักคิด <span class="tag">คำศัพท์จากงานเสวนา</span></div>
+                <div class="slide-source">TED · Advait Sarkar</div>
+            </div>
+            <div class="two-col">
+                <div class="col">
+                    <div class="card card-accent">
+                        <h3>🏝️ "นักท่องเที่ยวทางปัญญา" <span class="en-term">(Intellectual tourists)</span></h3>
+                        <p>พนักงานที่เพียงแวะเวียนมาดูไอเดีย แต่ไม่เคยอยู่กับมันจริง ๆ เพราะ AI มาขวางระหว่างเขากับเนื้อหาของงาน</p>
+                    </div>
+                    <div class="card card-accent">
+                        <h3>🤖 "ผู้ตรวจสอบความคิดของหุ่นยนต์" <span class="en-term">(Professional validator of a robot's opinions)</span></h3>
+                        <p>หน้าว่างกลายเป็นหน้าที่เต็มไปด้วย AI และงานของเราคือตัดสินใจว่าเราเห็นด้วยหรือไม่</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card card-accent-warn">
+                        <h3>🔗 "แปลกแยก" <span class="en-term">(Alienated)</span></h3>
+                        <p>ความสัมพันธ์ของเรากับงานของตัวเองถูกสื่อกลางโดย AI ทั้งหมด</p>
+                    </div>
+                    <div class="card" style="background:#f0f6fd;">
+                        <p style="font-style:italic; color:#2e5575;">"เรากลายเป็นผู้ตรวจสอบความคิดของ AI มากกว่าจะเป็นผู้สร้างความคิดของตัวเอง"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 4 : THE COST ===== -->
+        <div class="slide" id="slide4">
+            <div class="slide-header">
+                <div class="slide-title">ต้นทุน <span class="tag">4 สิ่งที่เราสูญเสีย</span></div>
+                <div class="slide-source">TED · Advait Sarkar</div>
+            </div>
+            <div class="two-col">
+                <div class="col">
+                    <div class="card card-accent-purple">
+                        <h3>🎨 ความคิดสร้างสรรค์ <span class="en-term">(Creativity)</span></h3>
+                        <p>กลุ่มที่ใช้ AI ช่วยผลิตไอเดียได้แคบกว่ากลุ่มที่ทำงานด้วยตัวเอง</p>
+                    </div>
+                    <div class="card card-accent-purple">
+                        <h3>🧠 ความจำ <span class="en-term">(Memory)</span></h3>
+                        <p>ผู้คนจำสิ่งที่ AI เขียนหรือสรุปให้ได้น้อยลง</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card card-accent-warn">
+                        <h3>⚖️ การคิดวิพากษ์ <span class="en-term">(Critical thinking)</span></h3>
+                        <p>พนักงานรายงานว่าออกแรงน้อยลง โดยเฉพาะเมื่อพวกเขาไว้ใจ AI มากกว่าตัวเอง</p>
+                    </div>
+                    <div class="card card-accent-warn">
+                        <h3>🔄 อภิปัญญา <span class="en-term">(Metacognition)</span></h3>
+                        <p>การจัดการ AI ต้องคิดเกี่ยวกับกระบวนการคิดของตัวเองตลอดเวลา</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 5 : METAPHORS ===== -->
+        <div class="slide" id="slide5">
+            <div class="slide-header">
+                <div class="slide-title">อุปมา <span class="tag">ภาพแทนสิ่งที่ AI ทำกับความคิด</span></div>
+                <div class="slide-source">TED · Advait Sarkar</div>
+            </div>
+            <div class="two-col">
+                <div class="col">
+                    <div class="card"><h3>🐝 "จิต hive" <span class="en-term">(Hive mind)</span></h3><p>กลุ่มที่ใช้ AI มักเสนอไอเดียเดิม ๆ ไม่กี่อย่าง hive จึงน่าเบื่อ</p></div>
+                    <div class="card"><h3>🏋️ "ยารักษาการออกกำลังกาย" <span class="en-term">(A cure for exercise)</span></h3><p>เราแก้ปัญหาการต้องคิด แต่การคิดไม่เคยเป็นปัญหา</p></div>
+                </div>
+                <div class="col">
+                    <div class="card"><h3>💪 "กล้ามเนื้อทางปัญญา" <span class="en-term">(Cognitive musculature)</span></h3><p>งานประจำวันฝึกความคิดสร้างสรรค์ การคิดวิพากษ์ และความจำ หากไม่ใช้ก็จะอ่อนแอลง</p></div>
+                    <div class="card"><h3>👤 "มนุษย์เทียม" <span class="en-term">(Ersatz human)</span></h3><p>AI ควรช่วยในฐานะคอมพิวเตอร์ ไม่ใช่แสร้งเป็นมนุษย์ช่างคุย จึงไม่มีช่องแชท</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 6 : ALTERNATIVE ===== -->
+        <div class="slide" id="slide6">
+            <div class="slide-header">
+                <div class="slide-title">ทางเลือก <span class="tag">AI ควรท้าทาย ไม่ใช่เชื่อฟัง</span></div>
+                <div class="slide-source">TED · Advait Sarkar</div>
+            </div>
+            <div style="display:flex; justify-content:center; align-items:center; min-height:300px; text-align:center;">
+                <div>
+                    <div style="font-size:2.6rem; font-weight:800; color:#0b2a44; line-height:1.4; max-width:800px; margin:0 auto;">
+                        เครื่องมือสำหรับความคิด<br>ช่วยให้เราเข้าใจงาน ทำได้ดีขึ้น<br>ถามคำถามที่ถูกต้อง และสำรวจสิ่งที่ไม่รู้
+                    </div>
+                    <div style="margin-top:2rem; background:#e2f0fc; padding:1rem 2rem; border-radius:2rem; display:inline-block; font-weight:600; color:#1e4f74;">
+                        🧭 ไม่ใช่แค่ตอบคำถาม แต่พาไปสู่การคิด
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 7 : PROTOTYPE ===== -->
+        <div class="slide" id="slide7">
+            <div class="slide-header">
+                <div class="slide-title">ต้นแบบงานวิจัย <span class="tag">Clara เขียนข้อเสนอ และยังคิดเอง</span></div>
+                <div class="slide-source">Microsoft Research · Tools for Thought</div>
+            </div>
+            <div class="two-col">
+                <div class="col">
+                    <div class="card card-accent-green">
+                        <h3>🔍 เลนส์ <span class="en-term">(Lenses)</span></h3>
+                        <p>ไมโครซัมมารีที่ปรับแต่งได้ เน้นสิ่งที่สำคัญสำหรับงาน ก่อนการอ่านเชิงลึก</p>
+                    </div>
+                    <div class="card card-accent-green">
+                        <h3>⚡ การกระตุ้น <span class="en-term">(Provocations)</span></h3>
+                        <p>AI วิพากษ์ เสนอทางเลือก และโต้แย้งเพื่อกระตุ้นความคิด ไม่ใช่คำตอบที่เติมให้อัตโนมัติ</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card card-accent-green">
+                        <h3>📝 โครงร่างของ Clara เอง <span class="en-term">(Her own outline)</span></h3>
+                        <p>Clara สร้างข้อโต้แย้งด้วยตัวเอง AI ร่างข้อความจาก Decisions และการตัดสินใจของเธอ</p>
+                    </div>
+                    <div class="card" style="background:#0b1e2f; color:white;">
+                        <p style="font-weight:600; font-size:1.1rem;">🚫 ไม่มีช่องแชทในอินเทอร์เฟซ <span class="en-term">(No chat box)</span></p>
+                        <p style="opacity:0.9; margin-top:0.3rem;">AI ไม่ได้มาแทนที่การสนทนา แต่มาช่วยให้คิดลึกขึ้น</p>
+                    </div>
+                </div>
+            </div>
+            <div class="source-line">ที่มา: Advait Sarkar, TED · Prototype by Microsoft Research, Tools for Thought team</div>
+        </div>
+
+        <!-- ===== SLIDE 8 : DESIGN PRINCIPLES ===== -->
+        <div class="slide" id="slide8">
+            <div class="slide-header">
+                <div class="slide-title">หลักการออกแบบ <span class="tag">เครื่องมือที่ปกป้องและเพิ่มพูนความคิด</span></div>
+                <div class="slide-source">TED · Advait Sarkar</div>
+            </div>
+            <div class="card card-accent" style="margin-bottom:1rem;">
+                <h3>📌 รักษาการมีส่วนร่วมกับเนื้อหา <span class="en-term">(Preserve material engagement)</span></h3>
+                <p style="font-size:1.15rem;">อยู่ใน接触โดยตรงกับแหล่งข้อมูลต้นทาง ณ จุดสำคัญเชิงกลยุทธ์</p>
+            </div>
+            <div class="card" style="background:#e8f5ef; border-left:6px solid #1b7e5a;">
+                <p style="font-size:1.15rem; font-weight:600; color:#0b2a44;">✅ การศึกษาเบื้องต้นชี้ว่าการคิดวิพากษ์และความคิดสร้างสรรค์สามารถฟื้นคืนได้ ไม่ใช่สูญหาย</p>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 9 : PROVOCATION ===== -->
+        <div class="slide" id="slide9">
+            <div class="slide-header">
+                <div class="slide-title">คำถามชวนคิด <span class="tag">จุดเปลี่ยน</span></div>
+                <div class="slide-source">TED · Advait Sarkar</div>
+            </div>
+            <div style="display:flex; justify-content:center; align-items:center; min-height:350px; text-align:center;">
+                <div style="font-size:2.8rem; font-weight:800; color:#0b2a44; line-height:1.4; max-width:900px;">
+                    เครื่องมือที่คิดให้คุณ<br>
+                    <span style="color:#1e4f74;">หรือ</span><br>
+                    เครื่องมือที่ทำให้คุณคิด?
+                </div>
+            </div>
+            <div class="source-line" style="text-align:center; margin-top:1rem;">ที่มา: "How to Stop AI from Killing Your Critical Thinking," Advait Sarkar, TED</div>
+        </div>
+
+        <!-- ===== SLIDE 10 : CONSUMER NEUROSCIENCE TITLE ===== -->
+        <div class="slide" id="slide10">
+            <div class="slide-header">
+                <div class="slide-title">ประสาทวิทยาศาสตร์ผู้บริโภค <span class="tag">วิทยาศาสตร์แห่งการเลือกในชีวิตประจำวัน</span></div>
+                <div class="slide-source">Plassmann, Karmarkar & Venkatraman (2026)</div>
+            </div>
+            <div class="two-col" style="align-items:center; min-height:350px;">
+                <div class="col-wide">
+                    <div style="font-size:2.2rem; font-weight:800; color:#0b2a44; line-height:1.3;">
+                        ประสาทวิทยาศาสตร์ผู้บริโภค:<br>วิทยาศาสตร์เกิดใหม่แห่งการเลือกในชีวิตประจำวัน
+                    </div>
+                    <div style="font-size:1.2rem; color:#2e5575; margin-top:1rem;">
+                        สี่แนวโน้มที่กำลังกำหนดทิศทางของสาขา
+                    </div>
+                </div>
+                <div class="col" style="display:flex; justify-content:center;">
+                    <div style="background:linear-gradient(135deg,#1e4f74,#123e5a); border-radius:2rem; padding:2rem; color:white; text-align:center; max-width:280px;">
+                        <div style="font-size:2.5rem; margin-bottom:0.5rem;">🧬</div>
+                        <div style="font-size:1rem; opacity:0.9;">Brain & Body → Choice</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 11 : THE FIELD ===== -->
+        <div class="slide" id="slide11">
+            <div class="slide-header">
+                <div class="slide-title">สาขานี้คืออะไร <span class="tag">ใช้หลักฐานจากสมองและร่างกาย</span></div>
+                <div class="slide-source">Plassmann et al. (2026)</div>
+            </div>
+            <div class="two-col">
+                <div class="col">
+                    <div class="card card-accent-green">
+                        <h3>🎯 เป้าหมาย <span class="en-term">(Goal)</span></h3>
+                        <p>อธิบายการเลือกของผู้บริโภคแต่ละคน และผลลัพธ์ทางการตลาดที่รวมกันขึ้นมา</p>
+                    </div>
+                    <div class="card card-accent-green">
+                        <h3>🧠 ไม่ใช่ประสาทวิทยาศาสตร์การตัดสินใจ <span class="en-term">(Not decision neuroscience)</span></h3>
+                        <p>เป้าหมายคือพฤติกรรมผู้บริโภคเอง ไม่ใช่สมองเพื่อสมองเอง</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card card-accent">
+                        <h3>🔬 เครื่องมือ <span class="en-term">(Tools)</span></h3>
+                        <p>fMRI, EEG, eye-tracking, fNIRS และมาตรวัดทางสรีรวิทยา เช่น การนำไฟฟ้าของผิว <span class="en-term">(skin conductance)</span></p>
+                    </div>
+                    <div class="card card-accent-warn">
+                        <h3>🚫 ไม่ใช่นิวโรมาร์เก็ตติ้ง <span class="en-term">(Not neuromarketing)</span></h3>
+                        <p>นิวโรมาร์เก็ตติ้งตอบสนองความต้องการระยะสั้นของบริษัท เช่น การทดสอบโฆษณา และไม่ค่อย generalize</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 12 : TREND 1 ===== -->
+        <div class="slide" id="slide12">
+            <div class="slide-header">
+                <div class="slide-title">แนวโน้ม 1 <span class="tag">ทำนายการเลือกจากข้อมูลประสาท</span></div>
+                <div class="slide-source">Plassmann et al. (2026)</div>
+            </div>
+            <div class="two-col">
+                <div class="col">
+                    <div class="card card-accent-green">
+                        <h3>👤 การเลือกของแต่ละคน <span class="en-term">(Individual choices)</span></h3>
+                        <p>กิจกรรมในสมองทำนายว่าคนจะเลือกอะไรในอีกไม่กี่วินาที หลายวัน หรือแม้แต่หลายเดือนข้างหน้า</p>
+                    </div>
+                    <div class="card card-accent">
+                        <h3>📊 ตลาดโดยรวม <span class="en-term">(Aggregate markets)</span></h3>
+                        <p>การตอบสนองของสมองในกลุ่มตัวอย่างเล็ก ๆ พยากรณ์ผลลัพธ์ระดับประชากรได้ กิจกรรมใน nucleus accumbens พยากรณ์ความสำเร็จของการระดมทุน crowdfunding</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card card-accent-warn">
+                        <h3>⚠️ ข้อควรระวัง <span class="en-term">(Caveat)</span></h3>
+                        <p>ผลลัพธ์มีแนวโน้มดีแต่ยังเจียมตัว ยังไม่ชัดเจนว่าข้อมูลประสาทจะเหนือกว่าตัวแทนพฤติกรรมที่ถูกกว่าได้หรือไม่</p>
+                    </div>
+                    <div class="metric-grid">
+                        <div class="metric-item"><div class="metric-label">ระดับบุคคล</div><div class="metric-value">✓</div></div>
+                        <div class="metric-item"><div class="metric-label">ระดับตลาด</div><div class="metric-value">✓</div></div>
+                        <div class="metric-item"><div class="metric-label">ความแม่นยำ</div><div class="metric-value">ปานกลาง</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 13 : TREND 2 ===== -->
+        <div class="slide" id="slide13">
+            <div class="slide-header">
+                <div class="slide-title">แนวโน้ม 2 <span class="tag">สังเคราะห์หลักฐานข้ามการศึกษา</span></div>
+                <div class="slide-source">Plassmann et al. (2026)</div>
+            </div>
+            <div class="two-col">
+                <div class="col">
+                    <div class="card card-accent">
+                        <h3>📚 Meta-analyses</h3>
+                        <p>รวมผลการศึกษาที่ตีพิมพ์ การศึกษาหนึ่งพบว่าความรักแบรนด์แตกต่างจากความรักแบบแม่หรือคู่รัก</p>
+                    </div>
+                    <div class="card card-accent">
+                        <h3>🗃️ Mega-analyses</h3>
+                        <p>วิเคราะห์ข้อมูลดิบร่วมกัน ในชุดข้อมูล EEG 5 ชุด กิจกรรมช่วง gamma-band พยากรณ์ความสำเร็จของภาพยนตร์</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card card-accent-green">
+                        <h3>🌐 ข้อมูลที่แชร์ร่วมกัน <span class="en-term">(Shared data)</span></h3>
+                        <p>แหล่งอย่าง UK Biobank (ผู้คน 500,000+) ช่วยตอบคำถามใหม่ แต่ความ representativeness และความยินยอมต้องระวัง</p>
+                    </div>
+                    <div class="quote" style="margin-top:0.5rem;">"การสังเคราะห์ช่วยให้เห็นรูปแบบที่มั่นคงข้ามผู้คนและวิธีการ"</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 14 : TREND 3 ===== -->
+        <div class="slide" id="slide14">
+            <div class="slide-header">
+                <div class="slide-title">แนวโน้ม 3 <span class="tag">แบบจำลองพฤติกรรมที่ได้รับข้อมูลจากประสาท</span></div>
+                <div class="slide-source">Plassmann et al. (2026)</div>
+            </div>
+            <div class="two-col">
+                <div class="col">
+                    <div class="card card-accent">
+                        <h3>🔍 Retrieval-constrained valuation</h3>
+                        <p>เฉพาะแบรนด์ที่อยู่ในใจเท่านั้นที่ถูกเลือกได้ ทั้งคุณค่าและการเข้าถึงจึงสำคัญ</p>
+                    </div>
+                    <div class="card card-accent">
+                        <h3>👁️ Eye & mouse tracking</h3>
+                        <p>การจ้องมองและเส้นทางเคอร์เซอร์แสดงความสนใจและความขัดแย้ง และวิธีที่ค่าเริ่มต้นหรือแบรนด์เปลี่ยนการเลือก</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card card-accent-green">
+                        <h3>📈 Drift-diffusion models</h3>
+                        <p>หลักฐานสะสมจนถึงเกณฑ์ ผู้ซื้ออาจเลือกคุกกี้เพราะข้อมูลสุขภาพมาช้าเกินไป ไม่ใช่เพราะเจตจำนงอ่อนแอ</p>
+                    </div>
+                    <div class="card card-accent-green">
+                        <h3>🧬 Efficient coding</h3>
+                        <p>สมองเข้ารหัสคุณค่าเชิงสัมพัทธ์ ซึ่งช่วยอธิบายผลของบริบท เช่น decoys</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 15 : TREND 4 ===== -->
+        <div class="slide" id="slide15">
+            <div class="slide-header">
+                <div class="slide-title">แนวโน้ม 4 <span class="tag">เชื่อมจิตใจ สมอง และร่างกาย</span></div>
+                <div class="slide-source">Plassmann et al. (2026)</div>
+            </div>
+            <div class="two-col">
+                <div class="col">
+                    <div class="card card-accent-green">
+                        <h3>❤️ สัญญาณหลายรูปแบบ <span class="en-term">(Multimodal signals)</span></h3>
+                        <p>การเต้นของหัวใจและ EEG จับส่วนต่าง ๆ ของประสิทธิภาพโฆษณา: ความจำเทียบกับความปรารถนา</p>
+                    </div>
+                    <div class="card card-accent-green">
+                        <h3>🦠 ลำไส้และความเครียด <span class="en-term">(Gut and stress)</span></h3>
+                        <p>สภาวะเมตาบอลิก ไมโครไบโอมในลำไส้ ความเครียด และการนอน อาจเปลี่ยนวิธีที่ผู้คนตอบสนองต่อการตลาด</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card card-accent-warn">
+                        <h3>🧬 การแบ่งกลุ่มตามชีววิทยา <span class="en-term">(Biological segments)</span></h3>
+                        <p>โปรไฟล์ทางชีววิทยาอาจทำให้การกำหนดเป้าหมายแม่นขึ้น ซึ่งนำมาซึ่งคำถามด้านความเป็นส่วนตัว ความยินยอม และกฎระเบียบ</p>
+                    </div>
+                    <div class="quote" style="margin-top:0.8rem;">"ร่างกายไม่ได้เป็นเพียงบริบท แต่เป็นส่วนหนึ่งของกระบวนการเลือก"</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 16 : OUTLOOK ===== -->
+        <div class="slide" id="slide16">
+            <div class="slide-header">
+                <div class="slide-title">ภาพรวมอนาคต <span class="tag">ความท้าทายที่เปิดอยู่</span></div>
+                <div class="slide-source">Plassmann et al. (2026)</div>
+            </div>
+            <div class="two-col">
+                <div class="col">
+                    <div class="card card-accent-warn">
+                        <h3>📏 ขนาด <span class="en-term">(Scale)</span></h3>
+                        <p>เมื่อใดที่สัญญาณประสาทจากตัวอย่างเล็ก ๆ พยากรณ์ตลาดทั้งหมดได้ และเมื่อใดที่ล้มเหลว?</p>
+                    </div>
+                    <div class="card card-accent-warn">
+                        <h3>🌍 บริบท <span class="en-term">(Context)</span></h3>
+                        <p>การศึกษาส่วนใหญ่ทดสอบคนแบบแยกส่วน ขณะที่การเลือกจริงเป็นสังคมและเกิดขึ้นครั้งเดียว</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card card-accent-warn">
+                        <h3>🤖 AI และจริยธรรม <span class="en-term">(AI and ethics)</span></h3>
+                        <p>AI อาจช่วยสังเคราะห์ผลการวิจัย แต่การสร้างโปรไฟล์ต้องการการป้องกันที่เหมาะสม</p>
+                    </div>
+                    <div class="quote" style="margin-top:0.5rem;">"อนาคตต้องการทั้งความแม่นยำทางวิทยาศาสตร์และการกำกับดูแลที่รอบคอบ"</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 17 : PARALLEL VS SEQUENTIAL ===== -->
+        <div class="slide" id="slide17">
+            <div class="slide-header">
+                <div class="slide-title">การประมวลผลแบบขนาน vs. แบบลำดับ <span class="tag">ผลลัพธ์เดียวกัน กลยุทธ์ต่างกัน</span></div>
+                <div class="slide-source">การเรียนรู้</div>
+            </div>
+            <div class="card card-accent" style="margin-bottom:1rem;">
+                <p style="font-size:1.1rem;">แบบจำลองทางคณิตศาสตร์แบบลำดับสามารถคำนวณแบบขนานได้หรือไม่?</p>
+            </div>
+            <div class="two-col">
+                <div class="col">
+                    <div class="card"><h3>🔢 Sequential</h3><p>อัปเดตสถานะทีละขั้น</p></div>
+                </div>
+                <div class="col">
+                    <div class="card"><h3>⚡ Parallel scan</h3><p>ดำเนินการอิสระพร้อมกัน</p></div>
+                </div>
+            </div>
+            <div class="card" style="background:#e2f0fc; margin-top:0.5rem;">
+                <p style="font-weight:600; color:#0b2a44;">🎯 เป้าหมายการเรียนรู้: แยกแยะงานทั้งหมด ความลึกของการคำนวณ และเวลาที่ใช้จริง</p>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 18 : SEQUENTIAL ===== -->
+        <div class="slide" id="slide18">
+            <div class="slide-header">
+                <div class="slide-title">1 / การอัปเดตสถานะแบบลำดับ <span class="tag">ความสัมพันธ์แบบบวกอย่างง่าย</span></div>
+                <div class="slide-source">ดัชนีเริ่มต้นที่ศูนย์</div>
+            </div>
+            <div class="formula-box">
+                \[
+                x = [1, 2, 3, 4, 5, 6, 7, 8] \quad h_{-1} = 0 \quad h_t = h_{t-1} + x_t
+                \]
+            </div>
+            <div style="display:flex; gap:2rem; flex-wrap:wrap;">
+                <div style="flex:1;">
+                    <table class="state-table">
+                        <tr><th>Input x</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+                        <tr><th>State h</th><td>1</td><td>3</td><td>6</td><td>10</td><td>15</td><td>21</td><td>28</td><td>36</td></tr>
+                    </table>
+                </div>
+            </div>
+            <div class="formula-box" style="margin-top:0.5rem; font-size:0.95rem;">
+                \[
+                h_0 = 0 + 1 = 1 \quad \cdot \quad h_1 = 1 + 2 = 3 \quad \cdot \quad h_2 = 3 + 3 = 6
+                \]
+            </div>
+            <p style="margin-top:0.8rem; font-weight:600; color:#1e4f74;">แต่ละการอัปเดตรอ predecesssor: 8 การอัปเดตสถานะ</p>
+        </div>
+
+        <!-- ===== SLIDE 19 : PARALLEL SCAN ===== -->
+        <div class="slide" id="slide19">
+            <div class="slide-header">
+                <div class="slide-title">2 / Parallel scan ในสามรอบ <span class="tag">อ่านเฉพาะรอบก่อนหน้า</span></div>
+                <div class="slide-source">ห้ามใช้ค่าที่กำลังอัปเดตในรอบเดียวกัน</div>
+            </div>
+            <div class="round-diagram">
+                <div class="round-col"><div class="round-label">Input</div><div class="round-values"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div></div>
+                <div class="round-col"><div class="round-label">Round 1 · d=1</div><div class="round-values"><span>1</span><span>3</span><span>5</span><span>7</span><span>9</span><span>11</span><span>13</span><span>15</span></div></div>
+                <div class="round-col"><div class="round-label">Round 2 · d=2</div><div class="round-values"><span>1</span><span>3</span><span>6</span><span>10</span><span>14</span><span>18</span><span>22</span><span>26</span></div></div>
+                <div class="round-col"><div class="round-label">Round 3 · d=4</div><div class="round-values"><span class="highlight-green">1</span><span class="highlight-green">3</span><span class="highlight-green">6</span><span class="highlight-green">10</span><span class="highlight-green">15</span><span class="highlight-green">21</span><span class="highlight-green">28</span><span class="highlight-green">36</span></div></div>
+            </div>
+            <p style="text-align:center; margin-top:1rem; font-weight:600; color:#1b7e5a;">สถานะสุดท้ายตรงกับผลลัพธ์แบบลำดับทุกประการ</p>
+        </div>
+
+        <!-- ===== SLIDE 20 : EACH ROUND ===== -->
+        <div class="slide" id="slide20">
+            <div class="slide-header">
+                <div class="slide-title">3 / เกิดอะไรขึ้นในแต่ละรอบ? <span class="tag">ผลรวมบางส่วนกลายเป็นผลรวมสมบูรณ์</span></div>
+                <div class="slide-source">การเรียนรู้</div>
+            </div>
+            <div class="two-col">
+                <div class="col">
+                    <div class="card card-accent">
+                        <h3>🔄 Round 1 · ระยะ 1</h3>
+                        <p>รวมอินพุตดั้งเดิมที่อยู่ติดกัน</p>
+                        <div class="formula-box" style="margin:0.5rem 0; padding:0.8rem;">\[ S_2 = 3 + 2 = 5 \]</div>
+                    </div>
+                    <div class="card card-accent">
+                        <h3>🔄 Round 2 · ระยะ 2</h3>
+                        <p>รวมค่าจากรอบก่อนหน้า ห่างกันสองตำแหน่ง</p>
+                        <div class="formula-box" style="margin:0.5rem 0; padding:0.8rem;">\[ S_2 = 5 + 1 = 6 \]</div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card card-accent-green">
+                        <h3>🔄 Round 3 · ระยะ 4</h3>
+                        <p>รวมค่าจากรอบก่อนหน้า ห่างกันสี่ตำแหน่ง</p>
+                        <div class="formula-box" style="margin:0.5rem 0; padding:0.8rem;">\[ S_7 = 26 + 10 = 36 \]</div>
+                    </div>
+                    <div class="card" style="background:#e2f0fc; margin-top:0.8rem;">
+                        <p style="font-weight:600; color:#0b2a44;">✅ ผลลัพธ์สุดท้าย: [1, 3, 6, 10, 15, 21, 28, 36]</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SLIDE 21 : CONCEPT TABLE ===== -->
+        <div class="slide" id="slide21">
+            <div class="slide-header">
+                <div class="slide-title">ลำดับขั้นของการคิด <span class="tag">แนวคิดและคำถามหลัก</span></div>
+                <div class="slide-source">Conceptual Framework</div>
+            </div>
+            <table class="concept-table">
+                <thead>
+                    <tr>
+                        <th>Concept (แนวคิด)</th>
+                        <th>Central question (คำถามหลัก)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="concept-name">Cognition</td>
+                        <td>What am I thinking? <span class="en-term">(ฉันกำลังคิดอะไรอยู่?)</span></td>
+                    </tr>
+                    <tr>
+                        <td class="concept-name">Logic</td>
+                        <td>Is this reasoning valid? <span class="en-term">(การใช้เหตุผลนี้ถูกต้องหรือไม่?)</span></td>
+                    </tr>
+                    <tr>
+                        <td class="concept-name">Critical thinking</td>
+                        <td>Is this claim reasonable and supported by evidence? <span class="en-term">(ข้อกล่าวอ้างนี้สมเหตุสมผลและมีหลักฐานสนับสนุนหรือไม่?)</span></td>
+                    </tr>
+                    <tr>
+                        <td class="concept-name">Metacognition</td>
+                        <td>How am I thinking, and how can I improve my thinking? <span class="en-term">(ฉันกำลังคิดอย่างไร และจะปรับปรุงการคิดของฉันได้อย่างไร?)</span></td>
+                    </tr>
+                    <tr>
+                        <td class="concept-name">Epistemology</td>
+                        <td>How do I know that what I believe is knowledge? <span class="en-term">(ฉันรู้ได้อย่างไรว่าสิ่งที่ฉันเชื่อคือความรู้?)</span></td>
+                    </tr>
+                    <tr>
+                        <td class="concept-name">Wisdom</td>
+                        <td>How should I use my knowledge responsibly? <span class="en-term">(ฉันควรใช้ความรู้ของฉันอย่างมีความรับผิดชอบได้อย่างไร?)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="source-line" style="margin-top:1rem;">ที่มา: Conceptual Framework · อภิปัญญา (Metacognition) คือการคิดเกี่ยวกับการคิดของตนเอง</div>
+        </div>
+
+    </div>
+
+    <!-- navigation -->
+    <div class="nav-bar">
+        <div class="nav-dots" id="navDots"></div>
+        <div class="nav-buttons">
+            <button class="btn" id="prevBtn" disabled>← ก่อนหน้า</button>
+            <button class="btn btn-primary" id="nextBtn">ถัดไป →</button>
+        </div>
+    </div>
+    <div class="footer-note">
+        สร้างจากสไลด์ต้นฉบับ · ตรวจสอบกับแหล่งที่มา<br>
+        <span style="font-size:0.65rem; opacity:0.8;">AI Credit: DeepSeek, Claude.ai, ChatGPT</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const slides = document.querySelectorAll('.slide');
+        const total = slides.length;
+        const navDots = document.getElementById('navDots');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let current = 0;
+
+        // build dots
+        for (let i = 0; i < total; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.dataset.slide = i;
+            dot.addEventListener('click', () => goTo(i));
+            navDots.appendChild(dot);
+        }
+
+        const dots = document.querySelectorAll('.dot');
+
+        function goTo(index) {
+            if (index < 0) index = 0;
+            if (index >= total) index = total - 1;
+            slides.forEach((s, i) => s.classList.toggle('active', i === index));
+            dots.forEach((d, i) => d.classList.toggle('active', i === index));
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === total - 1;
+            current = index;
+            // re-render MathJax if needed
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise().catch(() => {});
+            }
+        }
+
+        prevBtn.addEventListener('click', () => goTo(current - 1));
+        nextBtn.addEventListener('click', () => goTo(current + 1));
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); }
+        });
+
+        // initial MathJax render
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise().catch(() => {});
+        } else {
+            window.addEventListener('load', () => {
+                if (window.MathJax && window.MathJax.typesetPromise) {
+                    window.MathJax.typesetPromise().catch(() => {});
+                }
+            });
+        }
+    })();
+</script>
+</body>
+</html>
